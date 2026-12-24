@@ -1,0 +1,221 @@
+/* Paleta tirada da própria estampa: listras azul e rosa, laço marinho, folha e a fita métrica da Maiara. */
+@font-face{font-family:Corben;font-weight:400;font-display:swap;src:url(fonts/corben-400.woff2) format("woff2")}
+@font-face{font-family:Corben;font-weight:700;font-display:swap;src:url(fonts/corben-700.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-weight:400 800;font-display:swap;src:url(fonts/nunito-sans-400-800.woff2) format("woff2")}
+:root{
+  --azul:#c3d8f0;--azul-forte:#8fb4df;--rosa:#fce6e3;--folha:#d5e4cb;--marinho:#20305f;--texto:#3d4a72;--fita:#d3215d;--fita-escura:#ad1449;--branco:#fff;
+  --barra:68px;--lado:clamp(20px,5vw,80px);--curva:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--barra);-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 "Nunito Sans",system-ui,sans-serif;color:var(--texto);background:var(--branco);overflow-x:clip}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+ul,ol{list-style:none;padding:0}
+h1,h2,h3{font-family:Corben,Georgia,serif;font-weight:700;color:var(--marinho);line-height:1.14;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.3vw,3.5rem)}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--fita);outline-offset:4px;border-radius:6px}
+.pular{position:absolute;left:-999px;top:0;z-index:50;background:#fff;padding:12px 20px}
+.pular:focus{left:12px;top:12px}
+.miolo{width:100%;max-width:1280px;margin-inline:auto;padding-inline:var(--lado)}
+
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 30px;border-radius:999px;background:var(--fita);color:#fff;font-weight:800;font-size:1.0938rem;line-height:1.2;text-decoration:none;text-align:center;position:relative;transition:background .2s}
+.botao::after{content:"";position:absolute;inset:5px;border:2px dashed rgb(255 255 255/.55);border-radius:inherit;pointer-events:none}
+.botao:hover{background:var(--fita-escura)}
+.botao:active{transform:translateY(1px)}
+.botao.pequeno{white-space:nowrap;min-height:46px;padding:8px 24px;font-size:1rem}
+.botao.pequeno::after{inset:4px}
+
+/* Topo */
+.topo{position:sticky;top:0;z-index:20;background:#fff}
+.topo .miolo{display:flex;align-items:center;gap:32px;height:var(--barra)}
+.marca{font:700 1.25rem/1 Corben,serif;color:var(--marinho);text-decoration:none;margin-right:auto;white-space:nowrap}
+.topo nav{display:flex;gap:28px}
+.topo nav a{text-decoration:none;font-weight:700;color:var(--marinho);padding:10px 0;background:repeating-linear-gradient(90deg,var(--fita) 0 7px,transparent 7px 12px) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size .3s var(--curva)}
+.topo nav a:hover{background-size:100% 2px}
+
+/* Abertura: a listra do vestido vira o fundo */
+.abertura{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:min(calc(100svh - var(--barra)),940px)}
+.tecido{position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(var(--rosa) 0 110px,var(--azul) 110px 220px);transform-origin:top}
+.abertura-texto{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 64px;align-items:end;padding-top:clamp(36px,6vh,68px)}
+.abertura h1{font-size:clamp(2.1rem,3.75vw,3.4rem);line-height:1.16}
+.abertura h1 span{display:block}
+.abertura .resumo{font-size:1.1875rem;color:var(--marinho);margin-bottom:22px;max-width:34em}
+.nota{font-size:1rem;margin-top:12px;color:var(--marinho)}
+.fila{display:grid;grid-template-columns:repeat(4,1fr);margin-top:auto;padding-top:32px}
+.fila a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--marinho)}
+.fila img{height:clamp(320px,54vh,520px);width:auto;max-width:none;object-fit:contain;object-position:bottom;transition:transform .5s var(--curva);transform-origin:bottom}
+.fila a:hover img{transform:rotate(-1.5deg) scale(1.025)}
+.fila span{position:relative;z-index:1;width:100%;padding:14px 8px;background:var(--marinho);color:#fff;text-align:center;font-weight:700}
+.fila a:hover span{text-decoration:underline;text-underline-offset:5px}
+
+/* Projetos: cada peça é um corte de tecido que cobre o anterior */
+.projetos{padding-top:clamp(72px,10vw,136px)}
+.projetos-titulo{display:grid;grid-template-columns:1.2fr 1fr;gap:20px 64px;align-items:end;padding-bottom:clamp(36px,5vw,64px)}
+.projetos-titulo p{font-size:1.1875rem;max-width:32em}
+.corte{background:var(--cor);position:relative}
+.corte::before{content:"";position:absolute;inset:14px 0 auto;height:3px;background:repeating-linear-gradient(90deg,var(--linha) 0 14px,transparent 14px 24px)}
+.corte .miolo{display:grid;grid-template-columns:1fr minmax(0,auto);gap:32px clamp(32px,7vw,110px);align-items:center;padding-block:56px 40px}
+.corte h3{font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:1.06}
+.corte p{font-size:clamp(1.125rem,1.6vw,1.375rem);line-height:1.5;color:var(--marinho);margin-top:20px;max-width:25em}
+.corte figure{position:relative;aspect-ratio:4/5;height:min(calc(100svh - var(--barra) - 110px),700px);border-radius:10px;overflow:hidden}
+.corte figure img{width:100%;height:100%;object-fit:cover;object-position:50% 47%}
+.escuro h3,.escuro p{color:#fff}
+.alfinete{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:center;transform:translateY(-50%);font-weight:800;font-size:.9375rem;color:var(--marinho);white-space:nowrap}
+.alfinete::before{content:"";flex:none;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9dbd 0 18%,var(--fita) 42%);box-shadow:0 2px 5px rgb(32 48 95/.4)}
+.alfinete b{font-weight:inherit;order:2;background:#fff;padding:5px 12px;border-radius:5px}
+.alfinete::after{content:"";order:1;width:22px;height:2px;background:#fff}
+.alfinete.esq{left:auto;right:calc(100% - var(--x));flex-direction:row-reverse}
+.alfinete.esq::before{margin:0 -9px 0 0}
+@media (min-width:900px) and (min-height:620px){
+  .corte{position:sticky;top:var(--barra);min-height:calc(100svh - var(--barra));display:grid;align-items:center}
+}
+
+/* Tamanhos */
+.tamanhos{background:#fff;position:relative;padding-block:clamp(80px,11vw,150px)}
+.tamanhos .miolo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px clamp(32px,6vw,96px);align-items:center}
+.tamanhos p{margin-top:20px;font-size:1.1875rem;max-width:30em}
+.fita{border:0;padding:0;margin-top:36px;min-width:0}
+.fita legend{font-weight:800;color:var(--marinho);padding:0;margin-bottom:12px}
+.fita-corpo{display:grid;grid-template-columns:repeat(7,1fr);background:#f7a9c0;border-radius:4px;position:relative;overflow:hidden}
+.fita-corpo::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:repeating-linear-gradient(90deg,var(--marinho) 0 1.5px,transparent 1.5px calc(100%/35));pointer-events:none;z-index:1}
+.fita label{display:grid;place-items:center;height:76px;padding-top:12px;font:700 1.5rem/1 Corben,serif;color:var(--marinho);cursor:pointer;transition:background .2s,color .2s}
+.fita label:hover{background:#f48fad}
+.fita input{position:absolute;opacity:0;pointer-events:none}
+.fita label:has(:checked){background:var(--fita);color:#fff}
+.fita label:has(:focus-visible){outline:3px solid var(--marinho);outline-offset:-5px}
+.molde{background:#eef4fb;border-radius:10px;padding:clamp(8px,2vw,24px)}
+.molde svg{width:100%;height:auto}
+.molde figcaption{font-size:.9375rem;padding:8px 8px 4px}
+.folhas{stroke:#a9c2e0;stroke-width:1.5;stroke-dasharray:3 6;fill:none}
+.grade path{fill:none;stroke:#7d95c2;stroke-width:1.5;transition:stroke .3s,fill .3s}
+.grade text{font:700 15px Corben,serif;fill:#5b71a1}
+.grade g.ativo path{stroke:var(--fita);stroke-width:4;fill:rgb(247 169 192/.35)}
+.grade g.ativo text{fill:var(--fita-escura);font-size:24px}
+.fio-reto{stroke:var(--marinho);stroke-width:1.5;fill:none}
+.molde .dica{font:700 14px "Nunito Sans",sans-serif;fill:var(--marinho)}
+
+/* Como funciona */
+.passos{background:var(--rosa);padding-block:clamp(80px,11vw,150px)}
+.passos .miolo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px clamp(40px,8vw,120px)}
+.passos-lado{align-self:start;position:sticky;top:calc(var(--barra) + 48px)}
+.passos-lado img{margin-top:36px;border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.costura{position:relative;padding-left:64px;--p:1}
+.costura::before,.costura::after{content:"";position:absolute;left:18px;top:10px;bottom:10px;width:4px;border-radius:4px}
+.costura::before{background:repeating-linear-gradient(rgb(32 48 95/.16) 0 3px,transparent 3px 24px)}
+.costura::after{background:repeating-linear-gradient(var(--fita) 0 15px,transparent 15px 24px);clip-path:inset(0 0 calc(100% - var(--p)*100%) 0)}
+.agulha{position:absolute;left:11px;top:calc(10px + (100% - 20px)*var(--p));width:18px;height:74px;z-index:1;margin-top:-8px}
+.costura li{padding-block:clamp(28px,4.5vh,52px)}
+.costura li:first-child{padding-top:0}
+.costura h3{font-size:clamp(1.5rem,2.5vw,2.1rem)}
+.costura p{margin-top:12px;font-size:1.1875rem;max-width:29em}
+
+/* Maiara */
+.maiara{padding-block:clamp(80px,11vw,150px)}
+.maiara .miolo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:40px clamp(40px,8vw,120px);align-items:center}
+.maiara img{border-radius:10px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.maiara p{margin-top:20px;font-size:1.1875rem;max-width:32em}
+.link{display:inline-block;margin-top:26px;font-weight:800;color:var(--fita);text-underline-offset:6px;text-decoration-thickness:2px;padding-block:8px}
+.link:hover{color:var(--fita-escura)}
+
+/* Alunas */
+.alunas{background:var(--azul);padding-block:clamp(80px,11vw,150px)}
+.alunas h2{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.alunas figure{margin:0}
+.alunas .fala-grande{margin-top:44px}
+.fala-grande blockquote{font:700 clamp(1.75rem,4.5vw,3.7rem)/1.2 Corben,serif;color:var(--marinho);letter-spacing:-.015em;text-wrap:balance}
+.fala-grande figcaption,.falas figcaption{margin-top:18px;font-weight:700;color:var(--marinho)}
+.falas{display:grid;grid-template-columns:1fr 1.25fr;gap:40px clamp(40px,8vw,120px);margin-top:clamp(48px,7vw,88px);color:var(--marinho)}
+.falas blockquote{font-size:1.25rem;line-height:1.55}
+
+/* Preço: etiqueta de roupa */
+.preco{padding-block:clamp(80px,11vw,150px);overflow:hidden}
+.preco .miolo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:72px clamp(40px,8vw,120px);align-items:center}
+.preco-texto p{margin-top:20px;font-size:1.1875rem;max-width:30em}
+.lista{margin-top:28px;display:grid;gap:14px}
+.lista li{padding-left:38px;position:relative;font-size:1.125rem;color:var(--marinho)}
+.lista svg{position:absolute;left:0;top:5px;width:22px;height:22px}
+.etiqueta{position:relative;background:var(--marinho);color:#fff;padding:92px 40px 44px;text-align:center;clip-path:polygon(18% 0,82% 0,100% 15%,100% 100%,0 100%,0 15%)}
+.etiqueta::before{content:"";position:absolute;left:50%;top:30px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff}
+.pendurada{position:relative;transform-origin:50% -60px}
+.pendurada::before{content:"";position:absolute;left:50%;top:-150px;width:3px;height:194px;margin-left:-1.5px;background:var(--fita);z-index:1}
+.etiqueta h3{color:#fff;font-size:1.375rem}
+.etiqueta .valor{font:700 clamp(4.4rem,9vw,6.4rem)/1 Corben,serif;margin:18px 0 10px;letter-spacing:-.03em}
+.etiqueta .valor small{font-size:.36em;vertical-align:.95em;margin-right:.14em;letter-spacing:0}
+.etiqueta p{font-size:1.0625rem}
+.etiqueta .botao{width:100%;margin-top:28px}
+
+/* Dúvidas */
+.duvidas{background:#eef4fb;padding-block:clamp(80px,11vw,140px)}
+.duvidas .miolo{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:36px clamp(40px,8vw,120px);align-items:start}
+.duvidas-lado p{margin-top:18px}
+details{border-bottom:2px dashed #a9bfdf}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:800;font-size:1.1875rem;color:var(--marinho)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--fita),var(--fita)) center/100% 3px no-repeat,linear-gradient(var(--fita),var(--fita)) center/3px 100% no-repeat;transition:transform .3s var(--curva)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 36px 24px 0;max-width:36em}
+@supports (interpolate-size:allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  details::details-content{height:0;overflow:clip;transition:height .35s var(--curva),content-visibility .35s allow-discrete}
+  details[open]::details-content{height:auto}
+}
+
+/* Fecho */
+.fecho{position:relative;overflow:hidden;background:repeating-linear-gradient(var(--azul) 0 110px,var(--rosa) 110px 220px)}
+.fecho .miolo{display:grid;grid-template-columns:1.3fr minmax(0,auto);gap:32px;align-items:end}
+.fecho-texto{padding-block:clamp(72px,10vw,130px)}
+.fecho-texto p{margin:20px 0 30px;font-size:1.1875rem;color:var(--marinho);max-width:28em}
+.fecho img{height:clamp(320px,40vw,520px);width:auto;margin-bottom:-6px}
+.rodape{background:var(--marinho);color:#fff;padding-block:36px}
+.rodape .miolo{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
+.rodape p{margin-right:auto}
+.rodape a{padding-block:10px;font-weight:700;text-underline-offset:5px}
+.rodape :focus-visible{outline-color:#fff}
+
+.barra-fixa{display:none}
+
+/* Movimento */
+@media (prefers-reduced-motion:no-preference){
+  .fila img{animation:entra .9s var(--curva) both;animation-delay:calc(.1s + var(--i)*.11s)}
+  @keyframes entra{from{translate:0 46%}to{translate:0 0}}
+  .fila a{overflow:hidden}
+  .grade g.ativo path{animation:risca .9s var(--curva)}
+  @keyframes risca{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+  .js .pendurada{rotate:-9deg}
+  .js .pendurada.visto{animation:balanca 2.6s ease-out both}
+  @keyframes balanca{0%{rotate:-9deg}22%{rotate:6deg}44%{rotate:-3.5deg}66%{rotate:2deg}84%{rotate:-.8deg}100%{rotate:0deg}}
+  .js .alfinete b,.js .alfinete::after{opacity:0;transition:opacity .4s .35s}
+  .js .alfinete::before{scale:0;transition:scale .4s var(--curva) .15s}
+  .js .visto .alfinete b,.js .visto .alfinete::after{opacity:1}
+  .js .visto .alfinete::before{scale:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media (max-width:899px){
+  .topo nav{display:none}
+  .abertura{min-height:0}
+  .abertura-texto,.projetos-titulo,.corte .miolo,.tamanhos .miolo,.passos .miolo,.maiara .miolo,.falas,.preco .miolo,.duvidas .miolo,.fecho .miolo{grid-template-columns:minmax(0,1fr)}
+  .fila{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-top:28px}
+  .fila::-webkit-scrollbar{display:none}
+  .fila a{flex:none;width:clamp(170px,46vw,250px);scroll-snap-align:center}
+  .fila img{height:clamp(270px,72vw,390px)}
+  .corte .miolo{padding-block:52px 44px}
+  .corte figure{height:auto;width:100%;max-width:520px}
+  .passos-lado{position:static}
+  .maiara img{max-width:460px}
+  .preco .miolo{gap:120px}
+  .pendurada::before{top:-90px;height:134px}
+  .etiqueta{padding-inline:28px}
+  .fecho-texto{padding-bottom:0}
+  .fecho img{margin-inline:auto}
+  .barra-fixa{display:flex;position:fixed;inset:auto 0 0;z-index:30;align-items:center;gap:16px;justify-content:space-between;background:#fff;padding:10px var(--lado) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgb(32 48 95/.16);translate:0 110%;visibility:hidden;transition:translate .35s var(--curva),visibility .35s}
+  .barra-fixa.aparece{translate:0 0;visibility:visible}
+  .barra-fixa p{line-height:1.25;color:var(--marinho);font-size:.9375rem}
+  .barra-fixa strong{display:block;font:700 1.25rem/1.2 Corben,serif}
+  .rodape{padding-bottom:110px}
+}
+@media (max-width:380px){.topo .marca{font-size:.9375rem}.topo .miolo{padding-inline:16px}}
+@media (max-width:420px){.topo .botao,.barra-fixa .botao{padding-inline:18px}.marca{font-size:1.0625rem}.topo .miolo{gap:12px}}

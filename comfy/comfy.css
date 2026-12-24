@@ -1,0 +1,95 @@
+/* Projeto Comfy: a cor da página acompanha o vestido escolhido. */
+.provador{--fundo:#f9cdc7;position:relative;overflow:hidden;background:var(--fundo);transition:background .7s var(--curva);min-height:min(calc(100svh - var(--barra)),900px);display:grid}
+.provador .miolo{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px clamp(24px,5vw,72px);align-items:center}
+.provador h1{font-size:clamp(2.2rem,4.5vw,4rem);line-height:1.12}
+.provador .resumo{font-size:1.1875rem;color:var(--marinho);margin:22px 0 28px;max-width:33em}
+.palco{align-self:end;display:grid;justify-items:center;position:relative;perspective:1400px}
+.palco img{height:clamp(340px,60vh,580px);width:auto;max-width:none;object-fit:contain;object-position:bottom}
+.escolha{border:0;padding:0;margin:0;position:relative;z-index:1;width:100%;min-width:0;text-align:center;padding-block:0 26px}
+.escolha legend{font:700 1.5rem/1.2 Corben,serif;color:var(--marinho);padding:22px 0 0;margin:0 auto 10px}
+.retalhos{display:flex;flex-wrap:wrap;justify-content:center}
+.retalhos label{position:relative;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.retalhos input{position:absolute;opacity:0}
+.retalhos span{width:29px;height:29px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 2px #fff;transition:scale .3s var(--curva),box-shadow .3s}
+.retalhos label:hover span{scale:1.12}
+.retalhos :checked+span{scale:1.18;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--marinho)}
+.retalhos :focus-visible+span{outline:3px solid var(--fita);outline-offset:7px}
+
+.sem{padding-block:clamp(80px,11vw,150px)}
+.sem h2{max-width:15em}
+.sem dl{margin-top:clamp(36px,5vw,64px)}
+.sem dl div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 64px;align-items:center;padding-block:28px;border-top:2px dashed #c9d3e8}
+.sem dt{font:700 clamp(1.5rem,3vw,2.5rem)/1.15 Corben,serif;color:var(--fita);letter-spacing:-.01em}
+.sem dd{margin:0;font-size:1.1875rem;max-width:32em}
+
+.arara-topo{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between;padding-bottom:40px}
+.arara-topo h2{max-width:14em}
+.setas{display:flex;gap:12px}
+.setas button{width:56px;height:56px;border-radius:50%;border:2px solid var(--marinho);background:none;color:var(--marinho);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s}
+.setas button:hover:not(:disabled){background:var(--marinho);color:#fff}
+.setas button:disabled{opacity:.3;cursor:default}
+.setas svg{width:22px;height:22px}
+.arara{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--fita) #fff;scroll-padding-left:var(--lado)}
+.peca{flex:none;width:clamp(270px,25vw,360px);background:var(--cor);padding:34px 26px 0;display:flex;flex-direction:column;scroll-snap-align:start;color:var(--marinho);overflow:hidden}
+.peca h3{font-size:1.625rem}
+.peca p{margin-top:10px;min-height:4.8em}
+.peca img{height:clamp(330px,46vh,430px);width:auto;max-width:none;margin:22px auto 0;object-fit:contain;object-position:bottom;transition:transform .5s var(--curva);transform-origin:bottom}
+.peca:hover img{transform:scale(1.035)}
+.brinde{display:inline-block;background:var(--fita);color:#fff;font-weight:800;padding:2px 12px;border-radius:4px;margin-bottom:8px;align-self:start}
+
+.conta{background:var(--marinho);color:#fff;padding-block:clamp(80px,11vw,150px)}
+.conta h2{color:#fff}
+.conta .miolo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,8vw,120px);align-items:center}
+.conta-texto p{margin-top:20px;font-size:1.1875rem;max-width:30em}
+.controle{margin-top:30px}
+.controle label{display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:1.125rem}
+.controle output{font:700 1.375rem/1.2 Corben,serif;white-space:nowrap}
+.controle input{appearance:none;width:100%;height:44px;margin-top:6px;background:none;cursor:pointer}
+.controle input::-webkit-slider-runnable-track{height:16px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--marinho) 0 1.5px,transparent 1.5px 12px) 0 0/100% 7px no-repeat,#f7a9c0}
+.controle input::-moz-range-track{height:16px;border-radius:3px;background:#f7a9c0}
+.controle input::-webkit-slider-thumb{appearance:none;width:32px;height:32px;margin-top:-8px;border-radius:50%;background:var(--fita);border:4px solid #fff}
+.controle input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--fita);border:4px solid #fff}
+.controle input:focus-visible{outline-color:#fff}
+.total{background:#fff;color:var(--marinho);border-radius:10px;padding:clamp(24px,3vw,40px)}
+.total strong{display:block;font:700 clamp(3rem,6.4vw,5.4rem)/1.05 Corben,serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.total p{margin-top:10px}
+.cabides{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:26px}
+.cabides img{height:clamp(76px,9vw,124px);width:100%;object-fit:contain;transition:opacity .3s,scale .4s var(--curva);transform-origin:bottom}
+.cabides img.fora{opacity:.12;scale:.86}
+
+.recebe{padding-block:clamp(80px,11vw,150px)}
+.recebe .miolo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:48px clamp(40px,8vw,120px);align-items:center}
+.recebe img{border-radius:10px;width:100%}
+.recebe .intro{margin-top:20px;font-size:1.1875rem;max-width:32em}
+
+.resultados{background:#fbd9e3;padding-block:clamp(80px,11vw,150px)}
+.resultados figure{margin:0}
+.resultados blockquote{color:var(--marinho);font-size:1.25rem;line-height:1.55}
+.resultados figcaption{margin-top:14px;font-weight:700;color:var(--marinho)}
+.destaque{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px clamp(40px,7vw,100px);align-items:center;margin-top:44px}
+.destaque blockquote{font:700 clamp(1.6rem,3.3vw,2.8rem)/1.22 Corben,serif;letter-spacing:-.015em}
+.foto img{border-radius:10px;width:100%;object-fit:cover}
+.foto figcaption{font-weight:400;font-size:1rem;margin-top:10px}
+.mosaico{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:40px clamp(40px,7vw,100px);margin-top:clamp(48px,7vw,88px);align-items:center}
+.vozes{display:grid;gap:40px}
+
+.parcela{font:700 clamp(3.1rem,6vw,4.4rem)/1 Corben,serif;letter-spacing:-.03em;margin:8px 0 10px}
+.etiqueta .parcela{font-size:clamp(3.1rem,6vw,4.4rem)}
+.etiqueta .avista{font-size:1.25rem;font-weight:700}
+.fecho.liso{background:#f9cdc7}
+
+@media (prefers-reduced-motion:no-preference){
+  /* A troca é um rodopio, como criança mostrando o vestido. */
+  .palco img.gira{animation:gira .75s var(--curva)}
+  @keyframes gira{from{transform:rotateY(-105deg) scale(.94)}60%{transform:rotateY(14deg)}to{transform:none}}
+}
+@media (max-width:899px){
+  .provador{min-height:0}
+  .provador .miolo,.sem dl div,.conta .miolo,.recebe .miolo,.destaque,.mosaico{grid-template-columns:minmax(0,1fr)}
+  .provador .miolo{padding-top:36px}
+  .palco img{height:clamp(330px,92vw,480px)}
+  .retalhos label{width:48px;height:48px}
+  .retalhos span{width:32px;height:32px}
+  .peca{width:76vw;max-width:320px}
+  .foto{max-width:460px}
+}
