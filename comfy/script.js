@@ -44,8 +44,8 @@ const mover = (sentido) => arara.scrollBy({ left: sentido * passo(), behavior: c
 voltar.addEventListener('click', () => mover(-1));
 avancar.addEventListener('click', () => mover(1));
 const conferirSetas = () => {
-  voltar.disabled = arara.scrollLeft < 8;
-  avancar.disabled = arara.scrollLeft > arara.scrollWidth - arara.clientWidth - 8;
+  voltar.setAttribute('aria-disabled', arara.scrollLeft < 8);
+  avancar.setAttribute('aria-disabled', arara.scrollLeft > arara.scrollWidth - arara.clientWidth - 8);
 };
 arara.addEventListener('scroll', conferirSetas, { passive: true });
 addEventListener('resize', conferirSetas);
@@ -59,6 +59,7 @@ function calcular() {
   const vestidos = Number(quantidade.value);
   document.querySelector('#saida-quantidade').textContent = vestidos === 1 ? '1 vestido' : `${vestidos} vestidos`;
   document.querySelector('#saida-preco').textContent = reais.format(preco.value);
+  preco.setAttribute('aria-valuetext', reais.format(preco.value));
   document.querySelector('#total').textContent = reais.format(vestidos * preco.value);
   document.querySelectorAll('.cabides img').forEach((img, indice) => img.classList.toggle('fora', indice >= vestidos));
 }

@@ -26,14 +26,14 @@
 .arara-topo h2{max-width:14em}
 .setas{display:flex;gap:12px}
 .setas button{width:56px;height:56px;border-radius:50%;border:2px solid var(--marinho);background:none;color:var(--marinho);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s}
-.setas button:hover:not(:disabled){background:var(--marinho);color:#fff}
-.setas button:disabled{opacity:.3;cursor:default}
+.setas button:hover:not([aria-disabled="true"]){background:var(--marinho);color:#fff}
+.setas button[aria-disabled="true"]{opacity:.3;cursor:default}
 .setas svg{width:22px;height:22px}
 .arara{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--fita) #fff;scroll-padding-left:var(--lado)}
 .peca{flex:none;width:clamp(270px,25vw,360px);background:var(--cor);padding:34px 26px 0;display:flex;flex-direction:column;scroll-snap-align:start;color:var(--marinho);overflow:hidden}
 .peca h3{font-size:1.625rem}
 .peca p{margin-top:10px;min-height:4.8em}
-.peca img{height:clamp(330px,46vh,430px);width:auto;max-width:none;margin:22px auto 0;object-fit:contain;object-position:bottom;transition:transform .5s var(--curva);transform-origin:bottom}
+.peca img{height:clamp(330px,46vh,430px);width:auto;max-width:100%;margin:22px auto 0;object-fit:contain;object-position:bottom;transition:transform .5s var(--curva);transform-origin:bottom}
 .peca:hover img{transform:scale(1.035)}
 .brinde{display:inline-block;background:var(--fita);color:#fff;font-weight:800;padding:2px 12px;border-radius:4px;margin-bottom:8px;align-self:start}
 
@@ -93,3 +93,4 @@
   .peca{width:76vw;max-width:320px}
   .foto{max-width:460px}
 }
+@media (max-width:360px){.etiqueta .parcela{font-size:2.6rem;white-space:nowrap}.total strong{font-size:2.6rem}}

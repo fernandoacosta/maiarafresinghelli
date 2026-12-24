@@ -31,7 +31,7 @@ p{text-wrap:pretty}
 /* Topo */
 .topo{position:sticky;top:0;z-index:20;background:#fff}
 .topo .miolo{display:flex;align-items:center;gap:32px;height:var(--barra)}
-.marca{font:700 1.25rem/1 Corben,serif;color:var(--marinho);text-decoration:none;margin-right:auto;white-space:nowrap}
+.marca{font:700 1.25rem/1 Corben,serif;color:var(--marinho);text-decoration:none;margin-right:auto;white-space:nowrap;padding-block:12px}
 .topo nav{display:flex;gap:28px}
 .topo nav a{text-decoration:none;font-weight:700;color:var(--marinho);padding:10px 0;background:repeating-linear-gradient(90deg,var(--fita) 0 7px,transparent 7px 12px) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size .3s var(--curva)}
 .topo nav a:hover{background-size:100% 2px}
@@ -44,7 +44,7 @@ p{text-wrap:pretty}
 .abertura h1 span{display:block}
 .abertura .resumo{font-size:1.1875rem;color:var(--marinho);margin-bottom:22px;max-width:34em}
 .nota{font-size:1rem;margin-top:12px;color:var(--marinho)}
-.fila{display:grid;grid-template-columns:repeat(4,1fr);margin-top:auto;padding-top:32px}
+.fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:auto;padding-top:32px}
 .fila a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--marinho)}
 .fila img{height:clamp(320px,54vh,520px);width:auto;max-width:none;object-fit:contain;object-position:bottom;transition:transform .5s var(--curva);transform-origin:bottom}
 .fila a:hover img{transform:rotate(-1.5deg) scale(1.025)}
@@ -90,8 +90,8 @@ p{text-wrap:pretty}
 .molde svg{width:100%;height:auto}
 .molde figcaption{font-size:.9375rem;padding:8px 8px 4px}
 .folhas{stroke:#a9c2e0;stroke-width:1.5;stroke-dasharray:3 6;fill:none}
-.grade path{fill:none;stroke:#7d95c2;stroke-width:1.5;transition:stroke .3s,fill .3s}
-.grade text{font:700 15px Corben,serif;fill:#5b71a1}
+.grade path{fill:none;stroke:#6c84b3;stroke-width:1.5;transition:stroke .3s,fill .3s}
+.grade text{font:700 15px Corben,serif;fill:#4c6292}
 .grade g.ativo path{stroke:var(--fita);stroke-width:4;fill:rgb(247 169 192/.35)}
 .grade g.ativo text{fill:var(--fita-escura);font-size:24px}
 .fio-reto{stroke:var(--marinho);stroke-width:1.5;fill:none}
@@ -117,7 +117,7 @@ p{text-wrap:pretty}
 .maiara .miolo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:40px clamp(40px,8vw,120px);align-items:center}
 .maiara img{border-radius:10px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
 .maiara p{margin-top:20px;font-size:1.1875rem;max-width:32em}
-.link{display:inline-block;margin-top:26px;font-weight:800;color:var(--fita);text-underline-offset:6px;text-decoration-thickness:2px;padding-block:8px}
+.link{display:inline-block;margin-top:26px;font-weight:800;color:var(--fita);text-underline-offset:6px;text-decoration-thickness:2px;padding-block:9px}
 .link:hover{color:var(--fita-escura)}
 
 /* Alunas */
@@ -192,9 +192,13 @@ details p{padding:0 36px 24px 0;max-width:36em}
   .js .visto .alfinete b,.js .visto .alfinete::after{opacity:1}
   .js .visto .alfinete::before{scale:1}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after,details::details-content{transition-duration:.01ms!important;transition-delay:0s!important}
+}
 
 @media (max-width:899px){
+  html{scroll-padding-bottom:96px}
   .topo nav{display:none}
   .abertura{min-height:0}
   .abertura-texto,.projetos-titulo,.corte .miolo,.tamanhos .miolo,.passos .miolo,.maiara .miolo,.falas,.preco .miolo,.duvidas .miolo,.fecho .miolo{grid-template-columns:minmax(0,1fr)}
@@ -217,5 +221,13 @@ details p{padding:0 36px 24px 0;max-width:36em}
   .barra-fixa strong{display:block;font:700 1.25rem/1.2 Corben,serif}
   .rodape{padding-bottom:110px}
 }
-@media (max-width:380px){.topo .marca{font-size:.9375rem}.topo .miolo{padding-inline:16px}}
+@media (max-width:380px){.topo .marca{white-space:normal;line-height:1.15;padding-block:4px}.topo .miolo{padding-inline:16px}}
 @media (max-width:420px){.topo .botao,.barra-fixa .botao{padding-inline:18px}.marca{font-size:1.0625rem}.topo .miolo{gap:12px}}
+@media (max-width:360px){.fita{margin-inline:-14px}}
+@media (min-width:900px){.fila img{max-width:100%}}
+@media (min-width:900px) and (max-height:760px){.passos-lado{position:static}}
+
+/* Foco visível sobre fundo escuro e dentro de áreas que cortam a borda */
+.etiqueta :focus-visible,.fita label:has(:checked:focus-visible){outline-color:#fff}
+.fila a:focus-visible{outline-offset:-3px}
+.fila a:focus-visible span{outline:3px solid #fff;outline-offset:-7px}
